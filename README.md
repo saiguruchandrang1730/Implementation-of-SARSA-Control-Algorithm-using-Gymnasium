@@ -86,55 +86,47 @@ $$
 ---
 
 
+
 ## Algorithm
 
+1. Import the required libraries such as Gymnasium and NumPy.
 
-1. Import Gymnasium and NumPy.
+2. Create the FrozenLake-v1 environment using Gymnasium.
 
-2. Create the FrozenLake-v1 environment.
+3. Obtain the total number of states and actions from the environment.
 
-3. Get the total number of states and actions.
-
-4. Initialize the Q-table with zeros.
+4. Initialize the Q-table with zeros for all state-action pairs.
 
 5. Set the hyperparameters:
-      Learning rate (alpha)
-      Discount factor (gamma)
-      Exploration rate (epsilon)
-      Number of episodes
+   - Learning rate (alpha)
+   - Discount factor (gamma)
+   - Exploration rate (epsilon)
+   - Number of training episodes
 
-6. FOR each episode:
+6. Repeat the following steps for each episode:
+   - Reset the environment and obtain the initial state.
+   - Select an action using the epsilon-greedy policy.
 
-      a. Reset the environment.
-      b. Get the initial state.
-      c. Select an action using epsilon-greedy policy.
+7. Repeat until the episode terminates:
+   - Execute the selected action in the environment.
+   - Observe the reward and next state.
+   - Select the next action using the epsilon-greedy policy.
+   - Update the Q-table using the SARSA update rule:
 
-      d. WHILE the episode is not terminated:
+   `Q(S,A) = Q(S,A) + alpha * [R + gamma * Q(S',A') - Q(S,A)]`
 
-            i.  Execute the selected action.
-           ii.  Observe reward and next state.
-          iii.  Select the next action using epsilon-greedy policy.
-           iv.  Calculate the TD target:
-                    reward + gamma * Q[next_state][next_action]
+   - Update the current state and action with the next state and next action.
 
-            v.  Update the Q-table:
-                    Q[state][action] =
-                    Q[state][action] +
-                    alpha * (TD target - Q[state][action])
+8. Repeat the process until all training episodes are completed.
 
-           vi.  Update the current state and action.
+9. Display the final Q-table.
 
-      e. End the episode.
+10. Derive the optimal policy by selecting the action with the highest Q-value for each state.
 
-7. Repeat until all episodes are completed.
+11. Evaluate the agent's performance using the total or average rewards obtained during training.
 
-8. Display the final Q-table.
+12. Stop the algorithm.
 
-9. Calculate the estimated state-value function.
-
-10. Display the learned policy.
-
-11. Calculate the average reward.
 
 
 ## Python Program
