@@ -89,6 +89,54 @@ $$
 ## Algorithm
 
 
+1. Import Gymnasium and NumPy.
+
+2. Create the FrozenLake-v1 environment.
+
+3. Get the total number of states and actions.
+
+4. Initialize the Q-table with zeros.
+
+5. Set the hyperparameters:
+      Learning rate (alpha)
+      Discount factor (gamma)
+      Exploration rate (epsilon)
+      Number of episodes
+
+6. FOR each episode:
+
+      a. Reset the environment.
+      b. Get the initial state.
+      c. Select an action using epsilon-greedy policy.
+
+      d. WHILE the episode is not terminated:
+
+            i.  Execute the selected action.
+           ii.  Observe reward and next state.
+          iii.  Select the next action using epsilon-greedy policy.
+           iv.  Calculate the TD target:
+                    reward + gamma * Q[next_state][next_action]
+
+            v.  Update the Q-table:
+                    Q[state][action] =
+                    Q[state][action] +
+                    alpha * (TD target - Q[state][action])
+
+           vi.  Update the current state and action.
+
+      e. End the episode.
+
+7. Repeat until all episodes are completed.
+
+8. Display the final Q-table.
+
+9. Calculate the estimated state-value function.
+
+10. Display the learned policy.
+
+11. Calculate the average reward.
+
+
 ## Python Program
 
 ```python
